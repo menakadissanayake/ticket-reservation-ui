@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TicketHub</title>
+
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🎟 TicketHub</h1>
+
+    <div class="header-actions">
+        <span id="currentUser"></span>
+
+        <button onclick="toggleTheme()">🌙</button>
+
+        <button id="logoutBtn"
+                onclick="logout()" hidden>
+            Logout
+        </button>
+    </div>
+</header>
+
+<main>
+
+    <div id="message" role="status"></div>
+
+    <!-- Authentication -->
+
+    <section id="authSection" class="auth-card">
+
+        <h2>Welcome to TicketHub</h2>
+
+        <div class="tabs">
+            <button onclick="showLogin()">Login</button>
+            <button onclick="showRegister()">Register</button>
+        </div>
+
+        <form id="loginForm">
+
+            <h3>Login</h3>
+
+            <label>Username</label>
+            <input id="loginUsername" required>
+
+            <label>Password</label>
+            <input id="loginPassword"
+                   type="password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <form id="registerForm" hidden>
+
+            <h3>Create Account</h3>
+
+            <label>Full Name</label>
+            <input id="registerName" required>
+
+            <label>Username</label>
+            <input id="registerUsername" required>
+
+            <label>Password</label>
+            <input id="registerPassword"
+                   type="password" required>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+    </section>
+
+    <!-- Dashboard -->
+
+    <section id="dashboard" hidden>
+
+        <nav>
+            <button onclick="loadEvents()">Events</button>
+
+            <button onclick="loadReservations()">
+                Reservations
+            </button>
+
+            <button id="usersBtn"
+                    onclick="loadUsers()" hidden>
+                Users
+            </button>
+
+            <button id="statsBtn"
+                    onclick="loadStats()" hidden>
+                Statistics
+            </button>
+
+            <button onclick="inspectJWT()">JWT</button>
+        </nav>
+
+        <section id="eventSection">
+
+            <div class="toolbar">
+
+                <input id="searchInput"
+                       placeholder="Search events...">
+
+                <button onclick="loadEvents()">Search</button>
+
+                <button id="newEventBtn"
+                        onclick="createNewEvent()" hidden>
+                    + New Event
+                </button>
+
+            </div>
+
+            <div id="eventList" class="grid"></div>
+
+        </section>
+
+        <section id="reservationSection" hidden>
+
+            <h2>Reservations</h2>
+
+            <div id="reservationList" class="grid"></div>
+
+        </section>
+
+        <section id="userSection" hidden>
+
+            <h2>User Management</h2>
+
+            <button onclick="createUser()">
+                + Add User
+            </button>
+
+            <div id="userList" class="grid"></div>
+
+        </section>
+
+        <section id="statsSection" hidden>
+
+            <h2>Statistics</h2>
+
+            <div id="statsList" class="grid"></div>
+
+        </section>
+
+        <section id="jwtSection" hidden>
+
+            <h2>JWT Inspector</h2>
+
+            <label>JWT Header</label>
+            <pre id="jwtHeader"></pre>
+
+            <label>JWT Payload</label>
+            <pre id="jwtPayload"></pre>
+
+            <p>
+                Decoding a JWT does not verify its signature.
+            </p>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer>
+    TicketHub | Full-Stack Software Development | Lab 09
+</footer>
+
+<script src="/assets/app.js"></script>
+
+</body>
+</html>
